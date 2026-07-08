@@ -1,0 +1,98 @@
+Para iniciar o mongoDB no cmd digite:
+mongosh
+
+Para criar um banco de dados não relacional:
+use primeirobanco
+
+Para criar uma collection:
+db.primeiracollection.insertOne({nome: "Matheus", idade: 30})
+
+Para verificar os bancos que existem:
+show dbs
+
+Para encontar o dado que foi gravado na collection:
+db.primeiracollection.findOne({})
+
+Vamos inserir mais um dado, nessa mesma collection:
+db.primeiracollection.insertOne({ nome: "João", idade: 32, profissao: "Programador"})
+
+Para ver todos os dados que estão na collection:
+db.primeiracollection.find()
+
+Criando um banco de dados:
+use crud
+
+Criando collection com document:
+db.create.insertOne({ nome: "Wecton", idade: 20, trabalha: true, hobbies: ["Jogar futebol", "cinema"]})
+
+Exibir documentos:
+db.create.find()
+
+Criando uma nova collection com vários documentos ao mesmo tempo:
+db.provas.insertMany([
+    { nome: "Nicole", notas: [10, 8, 8] },
+    { nome: "Samuel", notas: [10, 8, 8] }
+])
+
+Vendo os documentos:
+db.provas.find()
+
+Criando um documento com próprio id:
+db.provas.insertOne({_id: "100", nome: "Leonardo", notas: [9, 7, 8]})
+
+Vendo os documentos:
+db.provas.find()
+
+Exibir collections:
+show collections
+
+Alterando um dado da lista usando update:
+db.provas.updateOne({ nome: "Nicole"}, {$set: {notas: [10, 9, 8] } })
+
+Vendo os documentos após a atualização:
+db.provas.find()
+
+Adicionando o campo aprovado: true em todos os documentos ao mesmo tempo:
+db.provas.updateMany({},{ $set: { aprovado: true } })
+
+Vendo os documentos após a atualização:
+db.provas.find()
+
+Removendo um docuento específico:
+db.provas.deleteOne({ nome: "Samuel" })
+
+Vendo os documentos após a exclusão:
+db.provas.find()
+
+Removendo todos os documentos:
+db.provas.deleteMany({})
+
+Deletando uma collection:
+db.provas.drop()
+
+Exibindo collections:
+show collections
+
+Deletando mais uma collection:
+db.create.drop()
+
+Exibindo collections:
+show collections
+
+Exibindo banco de dados:
+show dbs
+
+Acessando o banco:
+use crud
+
+Depois excluindo o banco acima que foi acessado:
+db.dropDatabase()
+
+Acessando o banco:
+use primeirobanco
+
+Depois excluindo o banco acima que foi acessado:
+db.dropDatabase()
+
+Exibindo banco de dados:
+show dbs
